@@ -1,14 +1,20 @@
 
 const multer = require("multer");
 const path = require("path");
+const fs = require("fs");
 
-// Where to store uploaded images
+const uploadPath = path.join(__dirname, "../uploads");
+
+// Create uploads folder if it does not exist
+if (!fs.existsSync(uploadPath)) {
+  fs.mkdirSync(uploadPath, { recursive: true });
+}
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, path.join(__dirname, "../uploads"));
-},
+    cb(null, uploadPath);
+  },
 
-  // Generate unique filename
   filename: (req, file, cb) => {
     const uniqueName =
       Date.now() + "-" + Math.round(Math.random() * 1E9);
@@ -17,7 +23,6 @@ const storage = multer.diskStorage({
   }
 });
 
-// Allow only image files
 const fileFilter = (req, file, cb) => {
   const allowedTypes = [
     "image/jpeg",
@@ -32,12 +37,12 @@ const fileFilter = (req, file, cb) => {
   }
 };
 
-// Configure multer
 const upload = multer({
-  storage: storage,
-  fileFilter: fileFilter,
+  storage,
+  fileFilter,
   limits: {
-    fileSize: 5 * 1024 * 1024
+    fileSize: 5 * 1024 * 1024,
+    files: 10
   }
 });
 

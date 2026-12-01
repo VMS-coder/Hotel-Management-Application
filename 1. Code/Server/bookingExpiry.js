@@ -1,5 +1,5 @@
 const cron = require("node-cron");
-const Booking = require("../models/Booking");
+const Booking = require("./models/Booking");
 
 async function completeExpiredBookings() {
   try {

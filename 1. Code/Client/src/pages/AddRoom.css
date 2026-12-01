@@ -1,0 +1,77 @@
+
+.add-room-container {
+  width: 100%;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.add-room-heading {
+  margin-bottom: 25px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.add-room-heading h2 {
+  font-weight: 700;
+  color: #202b3c;
+}
+
+.add-room-heading p {
+  color: #777;
+  margin-bottom: 0;
+}
+
+.add-room-form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #344054;
+}
+
+.add-room-form .form-control,
+.add-room-form .form-select {
+  min-height: 44px;
+  border-radius: 7px;
+}
+
+.add-room-form textarea {
+  min-height: 110px;
+}
+
+.image-preview-section {
+  margin: 20px 0;
+}
+
+.image-preview-section h5 {
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.image-preview-card {
+  padding: 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fafafa;
+}
+
+.image-preview-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.add-room-submit {
+  min-width: 150px;
+  padding: 11px 25px;
+  font-weight: 600;
+  border-radius: 7px;
+}
+
+@media (max-width: 576px) {
+  .add-room-container {
+    padding: 15px;
+  }
+}

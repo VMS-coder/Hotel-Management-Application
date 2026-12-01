@@ -13,7 +13,7 @@ const app = express();
 
 const adminRoutes = require("./routes/admin");
 
-require("./jobs/bookingExpiry");
+require("./bookingExpiry");
 
 // Middleware
 app.use(cors({
